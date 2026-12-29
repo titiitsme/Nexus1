@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>NEXUS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+:root{color-scheme:light;--fond:#fff;--beige:#f1e7d6;--carte:#fff;--trait:#e2d4bc;--vert:#0b7a55;--texte:#24211c;--gris:#6f675a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--fond);color:var(--texte);font:16px/1.45 -apple-system,system-ui,sans-serif;min-height:100vh;touch-action:manipulation}
+main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 100px)}
+h1{font:400 32px/1.15 "New York",ui-serif,Georgia,serif}
+h2{font:400 21px ui-serif,Georgia,serif;margin:8px 0 12px}
+.gris{color:var(--gris)}
+svg{display:block;width:100%;margin:8px 0}
+svg line{stroke:var(--vert);stroke-width:1.5}
+svg circle{fill:var(--beige);stroke:var(--vert)}
+svg text{fill:var(--texte);font-size:12px;text-anchor:middle}
+svg g{cursor:pointer}
+form{display:flex;gap:8px;margin-bottom:12px}
+input{flex:1;min-width:0;font-size:16px;color:var(--texte);background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:13px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+form button{color:#fff;background:var(--vert);border-radius:14px;padding:0 18px}
+li{list-style:none;display:flex;align-items:center;gap:6px;background:var(--carte);border:1px solid var(--trait);border-radius:16px;margin-bottom:8px;padding:4px 6px}
+li button{min-width:44px;min-height:44px}
+li span{flex:1;overflow-wrap:anywhere}
+.coche{color:var(--vert);font-size:22px}
+.fait span{text-decoration:line-through;color:var(--gris)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:496px;margin:auto;display:flex;background:rgba(241,231,214,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--trait);border-radius:24px;padding:6px}
+nav button{flex:1;min-height:48px;border-radius:18px;font-size:13px;color:var(--gris)}
+nav button[aria-current]{background:var(--vert);color:#fff}
+.panneau{background:var(--beige);border-radius:28px;margin:8px -8px 0;padding:14px 12px 24px;min-height:42vh}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+<h1 id="salut"></h1><p class="gris" id="date"></p>
+<svg viewBox="0 0 340 230" aria-label="Les espaces de NEXUS">
+<line x1="170" y1="115" x2="65" y2="55"/><line x1="170" y1="115" x2="278" y2="68"/><line x1="170" y1="115" x2="175" y2="190"/>
+<circle cx="170" cy="115" r="22"/><text x="170" y="119">Toi</text>
+<g data-vue="projets"><circle cx="65" cy="55" r="42"/><text x="65" y="59">Projets</text></g>
+<g data-vue="brain"><circle cx="278" cy="68" r="48"/><text x="278" y="72">BrainBank</text></g>
+<g data-vue="map"><circle cx="175" cy="190" r="38"/><text x="175" y="194">Mind Map</text></g>
+</svg>
+<div class="panneau">
+<h2 id="compte"></h2>
+<form id="ajout"><input id="saisie" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off" enterkeyhint="done"><button>Ajouter</button></form>
+<ul id="liste"></ul>
+</div>
+</section>
+<section id="projets" hidden><h1>Projets</h1><p class="gris">Prochaine étape : tes projets, leurs tâches et leurs échéances.</p></section>
+<section id="brain" hidden><h1>BrainBank</h1><p class="gris">Étape 3 : tes notes, classées et faciles à retrouver.</p></section>
+<section id="map" hidden><h1>Mind Map</h1><p class="gris">Étape 4 : tes sujets, branche par branche.</p></section>
+</main>
+<nav><button data-vue="home" aria-current="page">Home</button><button data-vue="projets">Projets</button><button data-vue="brain">BrainBank</button><button data-vue="map">Mind Map</button></nav>
+<script>
+const $=id=>document.getElementById(id), CLE='nexus:v1';
+let data={taches:[]};
+try{data=JSON.parse(localStorage.getItem(CLE))||data}catch(e){}
+function sauver(){try{localStorage.setItem(CLE,JSON.stringify(data))}catch(e){$('compte').textContent='Sauvegarde impossible sur ce navigateur'}}
+function bouton(txt,label,cls,action){const b=document.createElement('button');b.textContent=txt;b.className=cls;b.setAttribute('aria-label',label);b.onclick=action;return b}
+function afficher(){
+  const h=new Date();
+  $('salut').textContent=(h.getHours()<18?'Bonjour':'Bonsoir')+' Timao';
+  $('date').textContent=h.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const n=data.taches.filter(t=>!t.fait).length;
+  $('compte').textContent=n?n+(n>1?' tâches à faire':' tâche à faire'):'Rien à faire pour l’instant';
+  $('liste').replaceChildren(...[...data.taches].sort((a,b)=>a.fait-b.fait).map(t=>{
+    const li=document.createElement('li'),s=document.createElement('span');
+    s.textContent=t.titre; if(t.fait)li.className='fait';
+    li.append(bouton(t.fait?'●':'○','Terminer ou rouvrir','coche',()=>{t.fait=!t.fait;sauver();afficher()}),s,
+      bouton('×','Supprimer','gris',()=>{if(confirm('Supprimer cette tâche ?')){data.taches.splice(data.taches.indexOf(t),1);sauver();afficher()}}));
+    return li}));
+}
+$('ajout').onsubmit=e=>{e.preventDefault();const titre=$('saisie').value.trim();if(!titre)return;data.taches.push({titre,fait:false,cree:Date.now()});$('saisie').value='';sauver();afficher()};
+document.querySelectorAll('[data-vue]').forEach(el=>el.onclick=()=>{const v=el.dataset.vue;
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==v);
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.vue===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  scrollTo(0,0)});
+document.addEventListener('visibilitychange',afficher);
+afficher();
+</script>
+</body>
+</html>
