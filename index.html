@@ -109,7 +109,7 @@ h2{margin:6px 0}
 #meteo{display:flex;align-items:center;justify-content:center;gap:7px;margin:6px auto 0;font-size:13px;min-height:28px;color:#fff}
 #meteo svg{width:22px;height:22px;stroke:#ff8a1f}
 .ligneh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-#meteo{justify-self:start;flex-direction:column;gap:0;margin:0;font-size:12px;line-height:1.25;min-width:52px;min-height:44px}
+#meteo{justify-self:end;flex-direction:column;gap:0;margin:0;font-size:12px;line-height:1.25;min-width:52px;min-height:44px}
 #meteo b{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:500}
 #meteo span{color:var(--gris);font-size:10px}
 html,body,#vue,#ciel{height:100vh;bottom:auto}
@@ -130,11 +130,22 @@ main{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:calc(env(sa
 .zone{margin:22px 0 18px}
 #jour{margin-bottom:12px}
 #version{bottom:0}
+.bas{display:flex;gap:10px}.bas #barre{flex:1}
+#plus{width:50px;height:50px;flex:none;border-radius:50%;background:var(--vert);color:#140800;font-size:28px}
+#rapide{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.82);display:flex;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 90px) 24px}#rapide[hidden]{display:none}
+#rapide div{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;gap:8px}
+#rapide input{flex:none;padding:14px}#rapide button{min-height:48px;border-radius:16px}
+.vues{display:flex;gap:8px;justify-content:center;margin:4px 0 10px}.vues button{min-height:40px;padding:0 16px;border-radius:20px;font-size:13px}
+.vues button[aria-pressed=true]{background:#fff;color:#000}
+.mois{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;font-size:13px}
+.mois button{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.15)}
+.mois button.auj{border-color:#ff8a1f}.mois button.plein{background:rgba(255,255,255,.2)}.mois button.plein::after{content:"•";display:block;color:#ff8a1f;line-height:.6}
 </style>
 </head>
 <body>
+<div id="rapide" hidden><div><input id="rtexte" class="verre" placeholder="Une tâche ou une idée" aria-label="Ajout rapide"><button class="verre" data-r="jour">Tâche pour aujourd’hui</button><button class="verre" data-r="tache">Tâche sans date</button><button class="verre" data-r="note">Idée dans BrainBank</button><button data-r="">Annuler</button></div></div>
 <div id="dlg" hidden><form><p id="dtexte"></p><textarea id="dval" rows="3" aria-label="Saisie"></textarea><button>OK</button><button type="button" id="dnon">Annuler</button></form></div>
-<div id="version">v16</div>
+<div id="version">v18</div>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <main>
 <h1 id="salut"></h1><div class="ligneh"><span></span><div id="heure" role="timer"></div><button id="meteo" type="button">…</button></div><p id="date"></p>
@@ -148,16 +159,16 @@ main{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:calc(env(sa
 <button class="verre" data-titre="Assistant" style="left:57%;top:12%;width:24%"><svg viewBox="0 0 24 24"><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8M8.5 10v4M12 7v10M15.5 10v4"/></svg>Assistant</button>
 </div></div>
 <button id="jour" class="verre" data-titre="Recherche"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>MA JOURNÉE</b><div id="jlignes"></div></button>
-<button id="barre" class="verre" data-titre="Recherche"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>Cherche dans NEXUS</button>
+<div class="bas"><button id="barre" class="verre" data-titre="Recherche"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>Cherche dans NEXUS</button><button id="plus" type="button" aria-label="Ajout rapide">+</button></div>
 </main>
 <div id="vue" role="dialog" aria-labelledby="titre"><canvas id="dedans" aria-hidden="true"></canvas><div class="paroi" aria-hidden="true"></div><div class="contenu">
 <div id="icone"></div>
 <button id="fermer" class="verre" aria-label="Fermer">×</button>
 <h2 id="titre"></h2>
-<div id="taches"><form id="ajout"><input id="saisie" class="verre" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off"><label class="champ" for="projet">Projet</label><select id="projet" aria-label="Projet"></select><label class="champ" for="objectif">Objectif</label><select id="objectif" aria-label="Objectif"></select><label class="champ" for="echeance">Échéance</label><input id="echeance" type="date" aria-label="Échéance"><label class="champ" for="prio">Priorité</label><select id="prio" aria-label="Priorité"><option value="1">Priorité normale</option><option value="2">Priorité haute</option><option value="0">Priorité basse</option></select><button id="bt">Ajouter</button></form><ul id="liste"></ul></div>
+<div id="taches"><form id="ajout"><input id="saisie" class="verre" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off"><label class="champ" for="projet">Projet</label><select id="projet" aria-label="Projet"></select><label class="champ" for="objectif">Objectif</label><select id="objectif" aria-label="Objectif"></select><label class="champ" for="echeance">Échéance</label><input id="echeance" type="date" aria-label="Échéance"><label class="champ" for="prio">Priorité</label><select id="prio" aria-label="Priorité"><option value="1">Priorité normale</option><option value="2">Priorité haute</option><option value="0">Priorité basse</option></select><button id="bt">Ajouter</button></form><div class="vues" id="vues"><button type="button" class="verre" data-v="liste">Liste</button><button type="button" class="verre" data-v="semaine">Semaine</button><button type="button" class="verre" data-v="mois">Mois</button></div><div id="agenda"></div><ul id="liste"></ul></div>
 <div id="projets"><h3>OBJECTIFS</h3><form id="ajouto"><input id="otitre" class="verre" placeholder="Nouvel objectif" aria-label="Titre de l’objectif"><input id="odesc" class="verre" placeholder="Description (facultatif)" aria-label="Description"><select id="ocat" aria-label="Catégorie"><option>Études</option><option>Perso</option><option>Langue</option><option>Compétence</option><option>Projet</option></select><input id="odate" type="date" aria-label="Échéance"><button>Créer l’objectif</button></form><ul id="listeo"></ul><h3>PROJETS</h3><form id="ajoutp"><input id="nom" class="verre" placeholder="Nouveau projet" aria-label="Nom du projet" autocomplete="off"><input id="desc" class="verre" placeholder="Description (facultatif)" aria-label="Description" autocomplete="off"><button>Créer le projet</button></form><ul id="listep"></ul><h3>BILAN DE LA SEMAINE</h3><button id="bbilan" type="button">Faire le point</button><ul id="bilan"></ul></div>
 <div id="brain"><form id="ajoutn"><input id="ntitre" class="verre" placeholder="Titre" aria-label="Titre"><textarea id="ntexte" class="verre" rows="4" placeholder="Écris ou colle ici : idée, cours, mail, lien" aria-label="Contenu"></textarea><select id="ncat" aria-label="Catégorie"><option>Perso</option><option>Études</option><option>Mail</option><option>Idée</option><option>Économie</option><option>Finance</option><option>Technologie</option><option>Culture</option></select><button id="bn">Mémoriser</button></form><ul id="listen"></ul></div>
-<div id="cherche"><input id="q" class="verre" type="search" placeholder="Un mot, une date (12/01)" aria-label="Rechercher"><div id="res"></div><button class="sauv" id="exp">Copier ma sauvegarde</button><button class="sauv" id="imp">Restaurer</button></div>
+<div id="cherche"><input id="q" class="verre" type="search" placeholder="Un mot, une date (12/01)" aria-label="Rechercher"><div id="res"></div><button class="sauv" id="exp">Sauvegarder dans Fichiers</button><button class="sauv" id="imp">Restaurer un fichier</button><input id="fic" type="file" accept=".json,application/json,text/plain" hidden></div>
 <div id="map"></div>
 <div id="assist"><textarea id="aq" class="verre" rows="3" placeholder="Ta question pour Claude" aria-label="Question"></textarea><button type="button" id="acopie">1. Copier pour Claude</button><a class="verre bloc" style="padding:0" href="https://claude.ai/new" target="_blank" rel="noopener">2. Ouvrir Claude</a><textarea id="arep" class="verre" rows="4" placeholder="3. Colle ici sa réponse pour ajouter ses tâches et notes" aria-label="Réponse de Claude"></textarea><button type="button" id="aimp">Ajouter à NEXUS</button></div>
 <p id="attente" class="bloc">Cet espace arrive dans une prochaine étape.</p>
@@ -201,8 +212,10 @@ if(q){const l=[];const voir=(n,racine)=>{if(ok(n.t+' '+(n.note||'')))l.push(lign
 if(!res.children.length)res.append(Object.assign(document.createElement('p'),{textContent:q?'Rien trouvé.':'Ajoute des tâches datées : elles apparaîtront ici.'}))}
 $('q').oninput=chercher;
 $('ajoutn').onsubmit=e=>{e.preventDefault();const titre=$('ntitre').value.trim(),corps=$('ntexte').value.trim();if(!titre&&!corps)return;const v={titre:titre||corps.slice(0,40),texte:corps,cat:$('ncat').value};if(edN)Object.assign(edN,v);else data.notes.unshift({...v,cree:Date.now()});edN=null;$('bn').textContent='Mémoriser';$('ntitre').value=$('ntexte').value='';maj()};
-$('exp').onclick=()=>navigator.clipboard.writeText(JSON.stringify(data)).then(()=>info('Sauvegarde copiée : colle-la dans Notes.'),()=>info('Copie impossible'));
-$('imp').onclick=async()=>{const v=await saisir('Colle ta sauvegarde');if(!v)return;try{const d=JSON.parse(v);if(!Array.isArray(d.taches))throw 0;if(await sur('Remplacer les données actuelles ?')){data=d;maj();chercher()}}catch(e){info('Sauvegarde illisible')}};
+$('exp').onclick=async()=>{const nom='nexus-'+new Date().toLocaleDateString('sv-SE')+'.json',f=new File([JSON.stringify(data)],nom,{type:'application/json'});
+try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const l=Object.assign(document.createElement('a'),{href:URL.createObjectURL(f),download:nom});l.click()}}catch(e){if(e.name!=='AbortError')info('Sauvegarde impossible')}};
+$('imp').onclick=()=>$('fic').click();
+$('fic').onchange=async()=>{const f=$('fic').files[0];$('fic').value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.taches))throw 0;if(await sur('Remplacer les données actuelles par ce fichier ?')){data=x;maj();chercher()}}catch(e){info('Fichier illisible')}};
 let chemin=[],arbre=false;
 const noeud=t=>({t,note:'',c:[]});
 function plan(txt){const l=txt.split('\n').filter(x=>x.trim());if(!l.length)return;let racine,pile=[];
@@ -234,7 +247,7 @@ action('Vers BrainBank',()=>{data.notes.unshift({titre:n.t,texte:[n.note,...n.c.
 action('Supprimer',async()=>{if(!await sur('Supprimer « '+n.t+' » et ses branches ?'))return;chemin.pop();const p=chemin.length?chemin[chemin.length-1].c:data.maps;p.splice(p.indexOf(n),1);majm()}));
 z.append(haut,bas,arbre?dossier(chemin[0]):dessine(n));if(n.note&&!arbre)z.append(el('p',{textContent:n.note}))}
 function objectifs(){data.objectifs=data.objectifs||[];
-const c=$('objectif').value;$('objectif').replaceChildren(new Option(data.objectifs.length?'Sans objectif':'Aucun objectif créé pour l’instant',''),...data.objectifs.map(o=>new Option(o.titre,o.id)));$('objectif').value=data.objectifs.some(o=>o.id==c)?c:'';
+const c=$('objectif').value;$('objectif').replaceChildren(new Option('Sans objectif',''),...data.objectifs.map(o=>new Option(o.titre,o.id)));$('objectif').value=data.objectifs.some(o=>o.id==c)?c:'';
 $('listeo').replaceChildren(...data.objectifs.map(o=>{const li=document.createElement('li');li.className='verre';
 const ts=data.taches.filter(t=>t.objectif===o.id),f=ts.filter(t=>t.fait).length;
 const x=texte(o.titre,[o.desc,o.cat,o.date&&'pour le '+fr(o.date),f+' sur '+ts.length+' tâches'].filter(Boolean).join(', '));x.style.paddingLeft='10px';x.onclick=()=>renommer(o,'titre');
@@ -263,13 +276,29 @@ $('acopie').onclick=()=>navigator.clipboard.writeText(contexte()).then(()=>info(
 $('aimp').onclick=async()=>{const txt=$('arep').value,l=[...txt.matchAll(/^\W*(TACHE|TÂCHE|NOTE)\s*:\s*([^|\n]+)\|?(.*)$/gmi)];if(!l.length)return info('Aucune ligne TACHE: ou NOTE: trouvée.');
 if(!await sur('Ajouter ces éléments ?\n'+l.map(m=>m[1]+' : '+m[2].trim()+' '+m[3].trim()).join('\n')))return;
 l.forEach((m,i)=>{const titre=m[2].trim(),reste=m[3].trim();if(m[1].toUpperCase()==='NOTE')data.notes.unshift({titre,texte:reste,cat:'Idée',cree:Date.now()});else data.taches.push({titre,date:/^\d{4}-\d\d-\d\d$/.test(reste)?reste:'',prio:1,fait:false,cree:Date.now()+i})});$('arep').value='';maj()};
+let mode='liste',choisi='';const iso=d=>d.toLocaleDateString('sv-SE');
+function agenda(){const z=$('agenda');z.replaceChildren();$('liste').hidden=mode!=='liste';document.querySelectorAll('#vues button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
+if(mode==='liste')return;const n=new Date(),auj=iso(n),du=j=>data.taches.filter(t=>t.date===j);
+const jourListe=(j,titre)=>{const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=titre;u.append(...du(j).map(t=>ligne(t.titre,t.fait?'Faite':'À faire')));if(!u.children.length)u.append(ligne('Libre',''));z.append(h,u)};
+const nom=j=>new Date(j+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+if(mode==='semaine'){for(let i=0;i<7;i++){const j=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i));jourListe(j,nom(j))}return}
+const g=document.createElement('div'),h=document.createElement('h3');g.className='mois';h.textContent=n.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).toUpperCase();
+[...'LMMJVSD'].forEach(x=>g.append(Object.assign(document.createElement('span'),{textContent:x})));
+for(let i=(new Date(n.getFullYear(),n.getMonth(),1).getDay()+6)%7;i>0;i--)g.append(document.createElement('span'));
+for(let i=1;i<=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();i++){const j=iso(new Date(n.getFullYear(),n.getMonth(),i)),b=bouton(i,nom(j),()=>{choisi=j;$('echeance').value=j;agenda()});b.className=(j===auj?'auj ':'')+(du(j).length?'plein':'');g.append(b)}
+z.append(h,g);jourListe(choisi||auj,nom(choisi||auj))}
+document.querySelectorAll('#vues button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;agenda()});
+$('plus').onclick=()=>{$('rapide').hidden=false;$('rtexte').focus()};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const k=b.dataset.r,v=$('rtexte').value.trim();if(k&&!v)return $('rtexte').focus();
+if(k==='note')data.notes.unshift({titre:v.slice(0,40),texte:v,cat:'Idée',cree:Date.now()});else if(k)data.taches.push({titre:v,date:k==='jour'?iso(new Date()):'',prio:1,fait:false,cree:Date.now()});
+$('rtexte').value='';$('rtexte').blur();$('rapide').hidden=true;maj()});
 function afficher(){
 data.projets=data.projets||[];data.notes=data.notes||[];data.maps=data.maps||[];
 $('nbm').textContent=data.maps.length+(data.maps.length>1?' sujets':' sujet');
 const auj=new Date().toLocaleDateString('sv-SE'),n=data.taches.filter(t=>!t.fait).length;
 $('nb').textContent=n+' à faire';
 $('h1n').textContent=data.taches.filter(t=>!t.fait&&t.date===auj).length;$('h2n').textContent=data.taches.filter(t=>!t.fait&&t.date&&t.date<auj).length;
-$('h3n').textContent=data.notes.length;tableau(auj);$('nbn').textContent=data.notes.length+(data.notes.length>1?' notes':' note');
+$('h3n').textContent=data.notes.length;agenda();tableau(auj);$('nbn').textContent=data.notes.length+(data.notes.length>1?' notes':' note');
 $('listen').replaceChildren(...data.notes.map(carte));
 const actifs=data.projets.filter(p=>!p.statut).length;$('nbp').textContent=actifs+(actifs>1?' actifs':' actif');
 const choix=$('projet').value;$('projet').replaceChildren(new Option(data.projets.length?'Sans projet':'Aucun projet créé pour l’instant',''),...data.projets.map(p=>new Option(p.nom,p.id)));$('projet').value=data.projets.some(p=>p.id==choix)?choix:'';
@@ -360,6 +389,7 @@ $('meteo').setAttribute('aria-label',`Paris, ${nom}, pluie ${d.precipitation_pro
 }catch(e){dernier=0;$('meteo').textContent='Météo ↻'}}
 $('meteo').onclick=meteo;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-dernier>9e5)meteo()});meteo();setInterval(meteo,18e5);
 horloge();afficher();teinte();taille();if(calme)dessin(0);if(!calme)requestAnimationFrame(dessin);setInterval(horloge,1000);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
