@@ -143,37 +143,48 @@ main{padding-top:calc(env(safe-area-inset-top) + 2px);padding-bottom:calc(env(sa
 html,body,#vue,#ciel{height:var(--h,100%)}
 main{height:100%;padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:calc(var(--bas,env(safe-area-inset-bottom)) + 10px)}
 .zone{margin:18px 0 14px}
+#filtres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}#filtres button{min-height:38px;padding:0 12px;border-radius:19px;font-size:13px}
+#filtres button[aria-pressed=true]{background:#fff;color:#000}
+#articles li{display:block;text-align:left;padding:12px 16px;border-radius:22px}#articles a{color:#fff;font-weight:600;text-decoration:none;display:block}
+#articles p{font-size:13px;color:var(--gris);margin:5px 0}
+.hud{display:none}
+.reseau button#noyau{left:50%;top:50%;width:32%;background:none;border:0;box-shadow:none;justify-content:flex-end;-webkit-backdrop-filter:none;backdrop-filter:none}
+.reseau button#noyau::before,.reseau button#noyau::after{display:none}
+#noyau svg{display:none}#noyau span{translate:0 26px;font-size:12px;letter-spacing:.08em;background:#000b;border:1px solid #fff5;border-radius:14px;padding:3px 10px}
+.reseau button{font-size:15px}
+#auj{justify-self:start;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.25;min-width:52px;min-height:44px}
+#auj b{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:500}#auj i{font-style:normal}
+#auj svg{width:20px;height:20px;stroke:#ff8a1f}#auj span{color:var(--gris);font-size:10px}
 </style>
 </head>
 <body>
 <div id="rapide" hidden><div><input id="rtexte" class="verre" placeholder="Une tâche ou une idée" aria-label="Ajout rapide"><button class="verre" data-r="jour">Tâche pour aujourd’hui</button><button class="verre" data-r="tache">Tâche sans date</button><button class="verre" data-r="note">Idée dans BrainBank</button><button data-r="">Annuler</button></div></div>
 <div id="dlg" hidden><form><p id="dtexte"></p><textarea id="dval" rows="3" aria-label="Saisie"></textarea><button>OK</button><button type="button" id="dnon">Annuler</button></form></div>
-<div id="version">v19</div>
+<div id="version">v22</div>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <main>
-<h1 id="salut"></h1><div class="ligneh"><span></span><div id="heure" role="timer"></div><button id="meteo" type="button">…</button></div><p id="date"></p>
-<div class="hud"><div>AUJOURD’HUI<b id="h1n">0</b></div><div>EN RETARD<b id="h2n">0</b></div><div>MÉMOIRE<b id="h3n">0</b></div></div>
+<h1 id="salut"></h1><div class="ligneh"><button id="auj" type="button" data-titre="Tâches"><b><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><i id="h1n">0</i></b>Tâches<span>du jour</span></button><div id="heure" role="timer"></div><button id="meteo" type="button">…</button></div><p id="date"></p>
+<div class="hud"><div>AUJOURD’HUI</div><div>EN RETARD<b id="h2n">0</b></div><div>MÉMOIRE<b id="h3n">0</b></div></div>
 <div class="zone"><div class="reseau">
 <canvas id="coeur" aria-hidden="true" style="position:absolute;inset:0"></canvas>
-<button class="verre" data-titre="Tâches" style="left:17%;top:15%;width:27%"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Tâches<small id="nb"></small></button>
-<button class="verre" data-titre="Projets" style="left:86%;top:36%;width:23%"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3z"/></svg>Projets<small id="nbp"></small></button>
-<button class="verre" data-titre="BrainBank" style="left:16%;top:70%;width:26%"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg>BrainBank<small id="nbn"></small></button>
-<button class="verre" data-titre="Mind Map" style="left:68%;top:86%;width:31%"><svg viewBox="0 0 24 24"><path d="M12 12L5 6M12 12l7-4M12 12v8"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="21" r="2"/></svg>Mind Map<small id="nbm"></small></button>
-<button class="verre" data-titre="Assistant" style="left:57%;top:12%;width:24%"><svg viewBox="0 0 24 24"><path d="M5.6 5.6a9 9 0 000 12.8M18.4 5.6a9 9 0 010 12.8M8.5 10v4M12 7v10M15.5 10v4"/></svg>Assistant</button>
-</div></div>
+<button class="verre" data-titre="Agir" style="left:21%;top:18%;width:31%"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Agir<small id="nb"></small><small id="nbp" hidden></small></button>
+<button class="verre" data-titre="Mémoire" style="left:79%;top:30%;width:31%"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/></svg>Mémoire<small id="nbn"></small><small id="nbm" hidden></small></button>
+<button class="verre" data-titre="Insight" style="left:45%;top:85%;width:31%"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg>Insight</button>
+<button id="noyau" type="button" data-titre="Assistant" aria-label="Parler à l’assistant"><svg viewBox="0 0 24 24"><path d="M8.5 10v4M12 7v10M15.5 10v4"/></svg></button></div></div>
 <button id="jour" class="verre" data-titre="Recherche"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>MA JOURNÉE</b><div id="jlignes"></div></button>
 <div class="bas"><button id="barre" class="verre" data-titre="Recherche"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg>Cherche dans NEXUS</button><button id="plus" type="button" aria-label="Ajout rapide">+</button></div>
 </main>
 <div id="vue" role="dialog" aria-labelledby="titre"><canvas id="dedans" aria-hidden="true"></canvas><div class="paroi" aria-hidden="true"></div><div class="contenu">
 <div id="icone"></div>
 <button id="fermer" class="verre" aria-label="Fermer">×</button>
-<h2 id="titre"></h2>
+<h2 id="titre"></h2><div class="vues" id="onglets"></div>
 <div id="taches"><form id="ajout"><input id="saisie" class="verre" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off"><label class="champ" for="projet">Projet</label><select id="projet" aria-label="Projet"></select><label class="champ" for="objectif">Objectif</label><select id="objectif" aria-label="Objectif"></select><label class="champ" for="echeance">Échéance</label><input id="echeance" type="date" aria-label="Échéance"><label class="champ" for="prio">Priorité</label><select id="prio" aria-label="Priorité"><option value="1">Priorité normale</option><option value="2">Priorité haute</option><option value="0">Priorité basse</option></select><button id="bt">Ajouter</button></form><div class="vues" id="vues"><button type="button" class="verre" data-v="liste">Liste</button><button type="button" class="verre" data-v="semaine">Semaine</button><button type="button" class="verre" data-v="mois">Mois</button></div><div id="agenda"></div><ul id="liste"></ul></div>
 <div id="projets"><h3>OBJECTIFS</h3><form id="ajouto"><input id="otitre" class="verre" placeholder="Nouvel objectif" aria-label="Titre de l’objectif"><input id="odesc" class="verre" placeholder="Description (facultatif)" aria-label="Description"><select id="ocat" aria-label="Catégorie"><option>Études</option><option>Perso</option><option>Langue</option><option>Compétence</option><option>Projet</option></select><input id="odate" type="date" aria-label="Échéance"><button>Créer l’objectif</button></form><ul id="listeo"></ul><h3>PROJETS</h3><form id="ajoutp"><input id="nom" class="verre" placeholder="Nouveau projet" aria-label="Nom du projet" autocomplete="off"><input id="desc" class="verre" placeholder="Description (facultatif)" aria-label="Description" autocomplete="off"><button>Créer le projet</button></form><ul id="listep"></ul><h3>BILAN DE LA SEMAINE</h3><button id="bbilan" type="button">Faire le point</button><ul id="bilan"></ul></div>
-<div id="brain"><form id="ajoutn"><input id="ntitre" class="verre" placeholder="Titre" aria-label="Titre"><textarea id="ntexte" class="verre" rows="4" placeholder="Écris ou colle ici : idée, cours, mail, lien" aria-label="Contenu"></textarea><select id="ncat" aria-label="Catégorie"><option>Perso</option><option>Études</option><option>Mail</option><option>Idée</option><option>Économie</option><option>Finance</option><option>Technologie</option><option>Culture</option></select><button id="bn">Mémoriser</button></form><ul id="listen"></ul></div>
+<div id="brain"><form id="ajoutn"><input id="ntitre" class="verre" placeholder="Titre" aria-label="Titre"><textarea id="ntexte" class="verre" rows="4" placeholder="Écris ou colle ici : idée, cours, mail, lien" aria-label="Contenu"></textarea><select id="ncat" aria-label="Catégorie"><option>Perso</option><option>Études</option><option>Mail</option><option>Idée</option><option>Économie</option><option>Finance</option><option>Technologie</option><option>Culture</option></select><label class="champ" for="nlien">Relier à</label><select id="nlien" aria-label="Relier à un projet ou un sujet"></select><button id="bn">Mémoriser</button></form><ul id="listen"></ul></div>
 <div id="cherche"><input id="q" class="verre" type="search" placeholder="Un mot, une date (12/01)" aria-label="Rechercher"><div id="res"></div><button class="sauv" id="exp">Sauvegarder dans Fichiers</button><button class="sauv" id="imp">Restaurer un fichier</button><input id="fic" type="file" accept=".json,application/json,text/plain" hidden></div>
 <div id="map"></div>
 <div id="assist"><textarea id="aq" class="verre" rows="3" placeholder="Ta question pour Claude" aria-label="Question"></textarea><button type="button" id="acopie">1. Copier pour Claude</button><a class="verre bloc" style="padding:0" href="https://claude.ai/new" target="_blank" rel="noopener">2. Ouvrir Claude</a><textarea id="arep" class="verre" rows="4" placeholder="3. Colle ici sa réponse pour ajouter ses tâches et notes" aria-label="Réponse de Claude"></textarea><button type="button" id="aimp">Ajouter à NEXUS</button></div>
+<div id="insight"><div id="filtres"></div><p id="maj" class="champ"></p><ul id="articles"></ul></div>
 <p id="attente" class="bloc">Cet espace arrive dans une prochaine étape.</p>
 </div></div>
 <script>
@@ -198,8 +209,8 @@ const maj=()=>{sauver();afficher()};
 function texte(titre,detail,retard){const s=document.createElement('span'),m=document.createElement('small');s.textContent=titre;m.textContent=detail;if(retard)m.className='retard';s.append(m);return s}
 async function renommer(o,cle){const v=await saisir('Modifier',o[cle]);if(v&&v.trim()){o[cle]=v.trim();maj()}}
 const jour=ms=>new Date(ms).toLocaleDateString('fr-FR'),fr=d=>d.split('-').reverse().join('/');
-function carte(o){const li=document.createElement('li'),d=document.createElement('details'),m=document.createElement('summary');li.className='verre';m.textContent=o.titre;d.append(m,o.texte||'',Object.assign(document.createElement('small'),{textContent:o.cat+', '+jour(o.cree)}));
-const md=bouton('Modifier','Modifier la note',()=>{edN=o;$('ntitre').value=o.titre;$('ntexte').value=o.texte||'';$('ncat').value=o.cat;$('bn').textContent='Enregistrer';montrer('BrainBank');$('vue').scrollTop=0});md.className='lien';d.append(md);
+function carte(o){const li=document.createElement('li'),d=document.createElement('details'),m=document.createElement('summary');li.className='verre';m.textContent=o.titre;if(nomLien(o.lien))m.textContent+=' ⟶ '+nomLien(o.lien);d.append(m,o.texte||'',Object.assign(document.createElement('small'),{textContent:o.cat+', '+jour(o.cree)}));
+const md=bouton('Modifier','Modifier la note',()=>{edN=o;$('ntitre').value=o.titre;$('ntexte').value=o.texte||'';$('ncat').value=o.cat;$('nlien').value=o.lien||'';$('bn').textContent='Enregistrer';montrer('BrainBank');$('vue').scrollTop=0});md.className='lien';d.append(md);
 li.append(d,bouton('×','Supprimer la note',async()=>{if(await sur('Supprimer cette note ?')){data.notes.splice(data.notes.indexOf(o),1);maj();chercher()}}));return li}
 const net=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function ligne(titre,detail){const li=document.createElement('li');li.className='verre';const x=texte(titre,detail);x.style.padding='8px 10px';li.append(x);return li}
@@ -214,7 +225,7 @@ groupe('DÉJÀ FAIT',ts.filter(t=>t.fait).sort((a,b)=>(b.faitLe||0)-(a.faitLe||0
 if(q){const l=[];const voir=(n,racine)=>{if(ok(n.t+' '+(n.note||'')))l.push(ligne(n.t,'Sujet : '+racine));n.c.forEach(x=>voir(x,racine))};data.maps.forEach(m=>voir(m,m.t));groupe('MIND MAP',l)}
 if(!res.children.length)res.append(Object.assign(document.createElement('p'),{textContent:q?'Rien trouvé.':'Ajoute des tâches datées : elles apparaîtront ici.'}))}
 $('q').oninput=chercher;
-$('ajoutn').onsubmit=e=>{e.preventDefault();const titre=$('ntitre').value.trim(),corps=$('ntexte').value.trim();if(!titre&&!corps)return;const v={titre:titre||corps.slice(0,40),texte:corps,cat:$('ncat').value};if(edN)Object.assign(edN,v);else data.notes.unshift({...v,cree:Date.now()});edN=null;$('bn').textContent='Mémoriser';$('ntitre').value=$('ntexte').value='';maj()};
+$('ajoutn').onsubmit=e=>{e.preventDefault();const titre=$('ntitre').value.trim(),corps=$('ntexte').value.trim();if(!titre&&!corps)return;const v={titre:titre||corps.slice(0,40),texte:corps,cat:$('ncat').value,lien:$('nlien').value};if(edN)Object.assign(edN,v);else data.notes.unshift({...v,cree:Date.now()});edN=null;$('bn').textContent='Mémoriser';$('ntitre').value=$('ntexte').value='';maj()};
 $('exp').onclick=async()=>{const nom='nexus-'+new Date().toLocaleDateString('sv-SE')+'.json',f=new File([JSON.stringify(data)],nom,{type:'application/json'});
 try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const l=Object.assign(document.createElement('a'),{href:URL.createObjectURL(f),download:nom});l.click()}}catch(e){if(e.name!=='AbortError')info('Sauvegarde impossible')}};
 $('imp').onclick=()=>$('fic').click();
@@ -248,7 +259,7 @@ action('Renommer',async()=>{const t=await saisir('Nom',n.t);if(t&&t.trim()){n.t=
 action('Explication',async()=>{const t=await saisir('Explication',n.note||'');if(t!==null){n.note=t;majm()}}),
 action('Vers BrainBank',()=>{data.notes.unshift({titre:n.t,texte:[n.note,...n.c.map(x=>'• '+x.t)].filter(Boolean).join('\n'),cat:'Idée',cree:Date.now()});maj();info('Ajouté à BrainBank')}),
 action('Supprimer',async()=>{if(!await sur('Supprimer « '+n.t+' » et ses branches ?'))return;chemin.pop();const p=chemin.length?chemin[chemin.length-1].c:data.maps;p.splice(p.indexOf(n),1);majm()}));
-z.append(haut,bas,arbre?dossier(chemin[0]):dessine(n));if(n.note&&!arbre)z.append(el('p',{textContent:n.note}))}
+z.append(haut,bas,arbre?dossier(chemin[0]):dessine(n));const nl=data.notes.filter(x=>x.lien==='m:'+chemin[0].id);if(nl.length){const u=document.createElement('ul');u.append(...nl.map(carte));z.append(Object.assign(document.createElement('h3'),{textContent:'NOTES RELIÉES'}),u)}if(n.note&&!arbre)z.append(el('p',{textContent:n.note}))}
 function objectifs(){data.objectifs=data.objectifs||[];
 const c=$('objectif').value;$('objectif').replaceChildren(new Option('Sans objectif',''),...data.objectifs.map(o=>new Option(o.titre,o.id)));$('objectif').value=data.objectifs.some(o=>o.id==c)?c:'';
 $('listeo').replaceChildren(...data.objectifs.map(o=>{const li=document.createElement('li');li.className='verre';
@@ -267,7 +278,9 @@ $('bilan').replaceChildren(...l)}
 $('bbilan').onclick=bilan;
 let edT=null,edN=null;
 function finEdition(){edT=null;$('bt').textContent='Ajouter';$('saisie').value=$('echeance').value='';$('prio').value='1'}
-function montrer(t){$('titre').textContent=t;['Tâches:taches','Projets:projets','BrainBank:brain','Recherche:cherche','Mind Map:map','Assistant:assist'].forEach(x=>{const [n,id]=x.split(':');$(id).hidden=n!==t})}
+const GROUPES={'Agir':['Tâches','Projets'],'Mémoire':['BrainBank','Mind Map']};
+function montrer(t){const g=Object.values(GROUPES).find(l=>l.includes(t))||[];
+$('onglets').replaceChildren(...g.map(n=>{const b=bouton(n,n,()=>{finEdition();montrer(n);if(n==='Mind Map'){chemin=[];carteMentale()}});b.className='verre';b.setAttribute('aria-pressed',n===t);return b}));$('titre').textContent=t;['Tâches:taches','Projets:projets','BrainBank:brain','Recherche:cherche','Mind Map:map','Assistant:assist','Insight:insight'].forEach(x=>{const [n,id]=x.split(':');$(id).hidden=n!==t})}
 function tableau(auj){const urg=data.taches.filter(t=>!t.fait&&t.date&&t.date<=auj).sort((a,b)=>a.date.localeCompare(b.date)),suite=data.taches.filter(t=>!t.fait&&!urg.includes(t));
 const l=urg.slice(0,2).map(t=>(t.date<auj?'En retard : ':'Aujourd’hui : ')+t.titre);if(!l.length)l.push(suite[0]?'Prochaine : '+suite[0].titre:'Rien de prévu. Profites-en.');
 if(data.notes[0])l.push('Dernière note : '+data.notes[0].titre);
@@ -295,13 +308,27 @@ $('plus').onclick=()=>{$('rapide').hidden=false;$('rtexte').focus()};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const k=b.dataset.r,v=$('rtexte').value.trim();if(k&&!v)return $('rtexte').focus();
 if(k==='note')data.notes.unshift({titre:v.slice(0,40),texte:v,cat:'Idée',cree:Date.now()});else if(k)data.taches.push({titre:v,date:k==='jour'?iso(new Date()):'',prio:1,fait:false,cree:Date.now()});
 $('rtexte').value='';$('rtexte').blur();$('rapide').hidden=true;maj()});
+function liens(){data.maps.forEach((m,i)=>m.id=m.id||Date.now()+i);const c=$('nlien').value;
+$('nlien').replaceChildren(new Option('Rien',''),...data.projets.map(p=>new Option('Projet : '+p.nom,'p:'+p.id)),...data.maps.map(m=>new Option('Sujet : '+m.t,'m:'+m.id)));$('nlien').value=c;if($('nlien').selectedIndex<0)$('nlien').value=''}
+function nomLien(l){if(!l)return'';const [k,id]=l.split(':'),o=(k==='p'?data.projets:data.maps).find(x=>x.id==id);return o?o.nom||o.t:''}
+function liees(l){const n=data.notes.filter(x=>x.lien===l);return n.length?'. Notes : '+n.map(x=>x.titre).join(', '):''}
+let actus=null,rub='Tout';
+async function insight(){try{actus=await(await fetch('actus.json',{cache:'no-store'})).json()}catch(e){}montreActus()}
+function montreActus(){const f=$('filtres'),u=$('articles');f.replaceChildren();u.replaceChildren();
+if(!actus){$('maj').textContent='Pas encore d’actus : le robot GitHub doit passer une première fois.';return}
+$('maj').textContent='Mis à jour le '+new Date(actus.maj).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
+['Tout',...new Set(actus.articles.map(a=>a.cat))].forEach(c=>{const b=bouton(c,c,()=>{rub=c;montreActus()});b.className='verre';b.setAttribute('aria-pressed',c===rub);f.append(b)});
+actus.articles.filter(a=>rub==='Tout'||a.cat===rub).slice(0,30).forEach(a=>{const li=document.createElement('li');li.className='verre';
+const l=Object.assign(document.createElement('a'),{textContent:a.titre,href:/^https?:/.test(a.lien)?a.lien:'#',target:'_blank',rel:'noopener'});
+const g=bouton('Garder dans BrainBank','Garder dans BrainBank',()=>{data.notes.unshift({titre:a.titre,texte:a.resume+'\n'+a.lien,cat:'Culture',cree:Date.now()});maj();g.textContent='Gardé'});g.className='lien';
+li.append(l,Object.assign(document.createElement('p'),{textContent:a.resume}),Object.assign(document.createElement('small'),{textContent:a.source+', '+a.cat+', '+new Date(a.date).toLocaleDateString('fr-FR')}),g);u.append(li)})}
 function afficher(){
 data.projets=data.projets||[];data.notes=data.notes||[];data.maps=data.maps||[];
 $('nbm').textContent=data.maps.length+(data.maps.length>1?' sujets':' sujet');
 const auj=new Date().toLocaleDateString('sv-SE'),n=data.taches.filter(t=>!t.fait).length;
 $('nb').textContent=n+' à faire';
 $('h1n').textContent=data.taches.filter(t=>!t.fait&&t.date===auj).length;$('h2n').textContent=data.taches.filter(t=>!t.fait&&t.date&&t.date<auj).length;
-$('h3n').textContent=data.notes.length;agenda();tableau(auj);$('nbn').textContent=data.notes.length+(data.notes.length>1?' notes':' note');
+$('h3n').textContent=data.notes.length;liens();agenda();tableau(auj);$('nbn').textContent=data.notes.length+(data.notes.length>1?' notes':' note');
 $('listen').replaceChildren(...data.notes.map(carte));
 const actifs=data.projets.filter(p=>!p.statut).length;$('nbp').textContent=actifs+(actifs>1?' actifs':' actif');
 const choix=$('projet').value;$('projet').replaceChildren(new Option(data.projets.length?'Sans projet':'Aucun projet créé pour l’instant',''),...data.projets.map(p=>new Option(p.nom,p.id)));$('projet').value=data.projets.some(p=>p.id==choix)?choix:'';
@@ -316,7 +343,7 @@ objectifs();$('bilan').replaceChildren();
 $('listep').replaceChildren(...data.projets.map(p=>{
 const li=document.createElement('li');li.className='verre';
 const ts=data.taches.filter(t=>t.projet===p.id),f=ts.filter(t=>t.fait).length;
-const s=texte(p.nom,(p.desc?p.desc+'. ':'')+f+' sur '+ts.length+' tâches faites');s.style.paddingLeft='10px';s.onclick=()=>renommer(p,'nom');
+const s=texte(p.nom,(p.desc?p.desc+'. ':'')+f+' sur '+ts.length+' tâches faites'+liees('p:'+p.id));s.style.paddingLeft='10px';s.onclick=()=>renommer(p,'nom');
 const barre=document.createElement('div'),i=document.createElement('i');barre.className='barre';i.style.width=(ts.length?100*f/ts.length:0)+'%';barre.append(i);s.append(barre);
 const st=bouton(STATUTS[p.statut||0],'Changer le statut',()=>{p.statut=((p.statut||0)+1)%3;maj()});st.className='statut';
 li.append(s,st,bouton('×','Supprimer le projet',async()=>{if(await sur('Supprimer ce projet ? Ses tâches sont conservées.')){data.projets.splice(data.projets.indexOf(p),1);data.taches.forEach(t=>{if(t.projet===p.id)delete t.projet});maj()}}));
@@ -328,12 +355,12 @@ $('ajouto').onsubmit=e=>{e.preventDefault();const titre=$('otitre').value.trim()
 $('ajoutp').onsubmit=e=>{e.preventDefault();const nom=$('nom').value.trim();if(!nom)return;
 data.projets.push({id:Date.now(),nom,desc:$('desc').value.trim(),statut:0});$('nom').value=$('desc').value='';maj()};
 const vue=$('vue');
-document.querySelectorAll('.reseau button,#barre,#jour').forEach(b=>b.onclick=()=>{const r=b.getBoundingClientRect();
+document.querySelectorAll('.reseau button,#barre,#jour,#auj').forEach(b=>b.onclick=()=>{const r=b.getBoundingClientRect();
 const m=document.querySelector('main'),mr=m.getBoundingClientRect(),bx=r.x+r.width/2,by=r.y+r.height/2;
 m.style.transformOrigin=(bx-mr.x)+'px '+(by-mr.y)+'px';m.classList.add('zoom');
 vue.style.setProperty('--x',bx+'px');vue.style.setProperty('--y',by+'px');vue.style.setProperty('--r',r.width/2+'px');
 $('icone').innerHTML=b.querySelector('svg').outerHTML;void vue.offsetWidth;
-const t=b.dataset.titre;$('titre').textContent=t;finEdition();montrer(t);$('attente').hidden=true;if(t==='Mind Map'){chemin=[];carteMentale()}if(t==='Recherche')chercher();vue.scrollTop=0;vue.classList.add('ouvert')});
+const t=GROUPES[b.dataset.titre]?GROUPES[b.dataset.titre][0]:b.dataset.titre;$('titre').textContent=t;finEdition();montrer(t);$('attente').hidden=true;if(t==='Insight')insight();if(t==='Mind Map'){chemin=[];carteMentale()}if(t==='Recherche')chercher();vue.scrollTop=0;vue.classList.add('ouvert')});
 $('fermer').onclick=()=>{vue.classList.remove('ouvert');const m=document.querySelector('main');m.classList.remove('zoom')};
 const c=$('ciel'),x=c.getContext('2d'),o=$('coeur'),y=o.getContext('2d'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W,H,w,h,P,couleur;
@@ -360,7 +387,7 @@ function dessin(ms){const t=calme?0:ms/1000;
 x.clearRect(0,0,W,H);x.fillStyle=rgba(.55);
 P.forEach(p=>{if(!calme)p.y=(p.y-p.v+H)%H;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
 y.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=w*.22;
-o.parentElement.querySelectorAll("button").forEach((bt,i)=>{const sens=[1,-1,-1,1,1][i],ex=bt.offsetLeft,ey=bt.offsetTop,dx=ex-cx,dy=ey-cy;
+o.parentElement.querySelectorAll("button:not(#noyau)").forEach((bt,i)=>{const sens=[1,-1,1][i],ex=bt.offsetLeft,ey=bt.offsetTop,dx=ex-cx,dy=ey-cy;
 [[.22,9,.12],[.22,3,.35],[.22,1,.95],[-.08,1,.3]].forEach(([k,l,al])=>{const mx=cx+dx/2-dy*k*sens,my=cy+dy/2+dx*k*sens;
 y.strokeStyle=rgba(al);y.lineWidth=l;y.beginPath();y.moveTo(cx,cy);y.quadraticCurveTo(mx,my,ex,ey);y.stroke()});
 const mx=cx+dx/2-dy*.22*sens,my=cy+dy/2+dx*.22*sens;
