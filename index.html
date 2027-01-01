@@ -185,13 +185,22 @@ html,body{background-color:#000}
 .tete{display:flex;align-items:center}.tete>button{min-width:42px;min-height:44px;color:#ff8a1f;font-size:21px}.tete span{flex:1;overflow-wrap:anywhere}.tete small{display:block}.tete em{font-style:normal;padding:12px;color:var(--gris)}
 .sous.fait span{text-decoration:line-through;color:var(--gris)}.sous button{min-width:40px;min-height:40px;color:#ff8a1f}
 form.ajouter{display:flex;flex-direction:column;gap:6px;margin:0}form.ajouter button{min-height:46px;border-radius:16px;background:var(--vert);color:#140800}
+li.projet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+li.projet.tremble{animation:secoue .22s linear infinite;position:relative;z-index:3;border-color:#ff8a1f!important}
+@keyframes secoue{0%,100%{rotate:-.7deg}50%{rotate:.7deg}}
+/* zones écrites hors accueil : noir plein, contour simple */
+#vue,#dlg,#rapide,#tuiles{background:#000}
+#vue .verre,#vue input,#vue textarea,#vue select,#vue li,#vue .tache,#dlg form,#dlg textarea,#rapide .verre,#tuiles .verre,#grille button{background:#000!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.55)}
+#vue .vues button[aria-pressed=true],#vue #filtres button[aria-pressed=true]{background:#fff!important;color:#000}
+#vue textarea:focus,#vue input:focus{outline:none;border-color:#ff8a1f}
+#bilan{margin-top:22px}#bilan:empty{margin:0}
 </style>
 </head>
 <body>
 <div id="rapide" hidden><div><textarea id="rtexte" rows="1" data-l autocomplete="off" class="verre" placeholder="Une tâche ou une idée" aria-label="Ajout rapide"></textarea><button class="verre" data-r="jour">Tâche pour aujourd’hui</button><button class="verre" data-r="tache">Tâche sans date</button><button class="verre" data-r="note">Idée dans BrainBank</button><button data-r="">Annuler</button></div></div>
 <div id="tuiles" aria-label="Tableau du jour"><button type="button" id="tfermer" class="verre">Fermer ⌄</button><div id="grille"></div></div>
 <div id="dlg" hidden><form><p id="dtexte"></p><textarea id="dval" rows="3" aria-label="Saisie"></textarea><button>OK</button><button type="button" id="dnon">Annuler</button></form></div>
-<div id="version">v30</div>
+<div id="version">v31</div>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <main>
 <h1 id="salut"></h1><div class="ligneh"><button id="auj" type="button" data-titre="Tâches"><b><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><i id="h1n">0</i></b>Tâches<span>du jour</span></button><div id="heure" role="timer"></div><button id="meteo" type="button">…</button></div><p id="date"></p>
@@ -210,7 +219,7 @@ form.ajouter{display:flex;flex-direction:column;gap:6px;margin:0}form.ajouter bu
 <button id="fermer" class="verre" aria-label="Fermer">×</button>
 <h2 id="titre"></h2><div class="vues" id="onglets"></div>
 <div id="taches"><form id="ajout"><textarea id="saisie" rows="1" data-l autocomplete="off" class="verre" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche" autocomplete="off"></textarea><label class="champ" for="projet">Projet</label><select id="projet" aria-label="Projet"></select><label class="champ" for="objectif">Objectif</label><select id="objectif" aria-label="Objectif"></select><label class="champ" for="echeance">Échéance</label><input id="echeance" type="date" aria-label="Échéance"><label class="champ" for="prio">Priorité</label><select id="prio" aria-label="Priorité"><option value="1">Priorité normale</option><option value="2">Priorité haute</option><option value="0">Priorité basse</option></select><button id="bt">Ajouter</button></form><div class="vues" id="vues"><button type="button" class="verre" data-v="liste">Liste</button><button type="button" class="verre" data-v="semaine">Semaine</button><button type="button" class="verre" data-v="mois">Mois</button></div><div id="agenda"></div><ul id="liste"></ul></div>
-<div id="projets"><h3>OBJECTIFS</h3><form id="ajouto"><textarea id="otitre" rows="1" data-l autocomplete="off" class="verre" placeholder="Nouvel objectif" aria-label="Titre de l’objectif"></textarea><textarea id="odesc" rows="1" data-l autocomplete="off" class="verre" placeholder="Description (facultatif)" aria-label="Description"></textarea><select id="ocat" aria-label="Catégorie"><option>Études</option><option>Perso</option><option>Langue</option><option>Compétence</option><option>Projet</option></select><input id="odate" type="date" aria-label="Échéance"><button>Créer l’objectif</button></form><ul id="listeo"></ul><h3>PROJETS</h3><form id="ajoutp"><textarea id="nom" rows="1" data-l autocomplete="off" class="verre" placeholder="Nouveau projet" aria-label="Nom du projet" autocomplete="off"></textarea><textarea id="desc" rows="1" data-l autocomplete="off" class="verre" placeholder="Description (facultatif)" aria-label="Description" autocomplete="off"></textarea><button>Créer le projet</button></form><ul id="listep"></ul><h3>BILAN DE LA SEMAINE</h3><button id="bbilan" type="button">Faire le point</button><ul id="bilan"></ul><div id="fiche"></div></div>
+<div id="projets"><h3>OBJECTIFS</h3><form id="ajouto"><textarea id="otitre" rows="1" data-l autocomplete="off" class="verre" placeholder="Nouvel objectif" aria-label="Titre de l’objectif"></textarea><textarea id="odesc" rows="1" data-l autocomplete="off" class="verre" placeholder="Description (facultatif)" aria-label="Description"></textarea><select id="ocat" aria-label="Catégorie"><option>Études</option><option>Perso</option><option>Langue</option><option>Compétence</option><option>Projet</option></select><input id="odate" type="date" aria-label="Échéance"><button>Créer l’objectif</button></form><ul id="listeo"></ul><h3>PROJETS</h3><form id="ajoutp"><textarea id="nom" rows="1" data-l autocomplete="off" class="verre" placeholder="Nouveau projet" aria-label="Nom du projet" autocomplete="off"></textarea><textarea id="desc" rows="1" data-l autocomplete="off" class="verre" placeholder="Description (facultatif)" aria-label="Description" autocomplete="off"></textarea><button>Créer le projet</button></form><p class="champ" id="aide">Reste appuyé sur un projet pour le déplacer</p><ul id="listep"></ul><h3>BILAN DE LA SEMAINE</h3><button id="bbilan" type="button">Faire le point</button><ul id="bilan"></ul><div id="fiche"></div></div>
 <div id="brain"><form id="ajoutn"><textarea id="ntitre" rows="1" data-l autocomplete="off" class="verre" placeholder="En quelques mots" aria-label="En quelques mots"></textarea><textarea id="ntexte" class="verre" rows="4" placeholder="Écris ou colle ici : idée, cours, lien" aria-label="Contenu"></textarea><select id="ncat" aria-label="Catégorie"><option>Perso</option><option>Études</option><option>Mail</option><option>Idée</option><option>Économie</option><option>Finance</option><option>Technologie</option><option>Culture</option></select><label class="champ" for="nlien">Relier à</label><select id="nlien" aria-label="Relier à un projet ou un sujet"></select><button id="bn">Mémoriser</button></form><div class="vues" id="cats"></div><ul id="listen"></ul></div>
 <div id="cherche"><input id="q" class="verre" type="search" placeholder="Un mot, une date (12/01)" aria-label="Rechercher"><div id="res"></div><button class="sauv" id="exp">Sauvegarder dans Fichiers</button><button class="sauv" id="imp">Restaurer un fichier</button><input id="fic" type="file" accept=".json,application/json,text/plain" hidden></div>
 <div id="map"></div>
@@ -394,9 +403,10 @@ if(tid!==t.cree)return d;
 const date=Object.assign(document.createElement('input'),{type:'date',value:t.date||''});date.setAttribute('aria-label','Échéance');date.onchange=()=>{t.date=date.value;maj()};
 const bouger=k=>{const a=liste[i],b=liste[i+k];if(!b)return;const x=rang(a),y=rang(b);a.ordre=y;b.ordre=x;maj()};
 const act=document.createElement('div');act.className='act';
-[['↑ Monter',()=>bouger(-1)],['↓ Descendre',()=>bouger(1)],['Renommer',()=>renommer(t,'titre')],['Supprimer',async()=>{if(await sur('Supprimer cette tâche ?')){data.taches.splice(data.taches.indexOf(t),1);maj()}}]].forEach(([x,f])=>{const b=bouton(x,x,f);b.type='button';b.className='verre';act.append(b)});
-d.append(champ(t.detail,'Détails, comment faire, liens',3,v=>t.detail=v),date,...sous.map(x=>{const l=document.createElement('div');l.className='sous'+(x.fait?' fait':'');
-l.append(bouton(x.fait?'●':'○','Cocher la sous-tâche',()=>{x.fait=!x.fait;maj()}),Object.assign(document.createElement('span'),{textContent:x.t}),bouton('×','Supprimer la sous-tâche',()=>{t.sous.splice(t.sous.indexOf(x),1);maj()}));return l}),
+[['↑ Monter',()=>bouger(-1)],['↓ Descendre',()=>bouger(1)],['Supprimer',async()=>{if(await sur('Supprimer cette tâche ?')){data.taches.splice(data.taches.indexOf(t),1);maj()}}]].forEach(([x,f])=>{const b=bouton(x,x,f);b.type='button';b.className='verre';act.append(b)});
+const titre=champ(t.titre,'Nom de la tâche',1,v=>{if(v.trim()){t.titre=v.trim();nom.firstChild.textContent=t.titre}});titre.dataset.l='';
+d.append(Object.assign(document.createElement('label'),{className:'champ',textContent:'Nom de la tâche'}),titre,Object.assign(document.createElement('label'),{className:'champ',textContent:'Détails'}),champ(t.detail,'Détails, comment faire, liens',3,v=>t.detail=v),date,...sous.map(x=>{const l=document.createElement('div');l.className='sous'+(x.fait?' fait':'');
+l.append(bouton(x.fait?'●':'○','Cocher la sous-tâche',()=>{x.fait=!x.fait;maj()}),Object.assign(document.createElement('span'),{textContent:x.t+' ✎',onclick:()=>renommer(x,'t')}),bouton('×','Supprimer la sous-tâche',()=>{t.sous.splice(t.sous.indexOf(x),1);maj()}));return l}),
 ajout('Nouvelle sous-tâche',v=>(t.sous=t.sous||[]).push({t:v,fait:false})),act);return d}
 // garder le clavier ouvert pendant qu'on touche le bouton de validation
 addEventListener('pointerdown',e=>{if(e.target.closest('form button')&&document.activeElement.tagName==='TEXTAREA')e.preventDefault()},true);
@@ -424,7 +434,7 @@ const ts=data.taches.filter(t=>t.projet===p.id),f=ts.filter(t=>t.fait).length;
 const s=texte(p.nom,(p.desc?p.desc+'. ':'')+f+' sur '+ts.length+' tâches faites'+liees('p:'+p.id));s.style.paddingLeft='10px';s.onclick=()=>renommer(p,'nom');
 const barre=document.createElement('div'),i=document.createElement('i');barre.className='barre';i.style.width=(ts.length?100*f/ts.length:0)+'%';barre.append(i);s.append(barre);
 const st=bouton(STATUTS[p.statut||0],'Changer le statut',()=>{p.statut=((p.statut||0)+1)%3;maj()});st.className='statut';
-li.className='verre projet';li.append(s,st,bouton('×','Supprimer le projet',async()=>{if(await sur('Supprimer ce projet ? Ses tâches sont conservées.')){data.projets.splice(data.projets.indexOf(p),1);data.taches.forEach(t=>{if(t.projet===p.id)delete t.projet});maj()}}));
+li.className='verre projet';li.dataset.id=p.id;li.append(s,st,bouton('×','Supprimer le projet',async()=>{if(await sur('Supprimer ce projet ? Ses tâches sont conservées.')){data.projets.splice(data.projets.indexOf(p),1);data.taches.forEach(t=>{if(t.projet===p.id)delete t.projet});maj()}}));
 const voir=()=>{pid=p.id;tid=null;fiche();$('vue').scrollTop=0};s.onclick=voir;const ov=bouton('Ouvrir la fiche ›','Ouvrir la fiche',voir);ov.className='ouvrir';li.append(ov);return li}))}
 $('ajout').onsubmit=e=>{e.preventDefault();const titre=$('saisie').value.trim();if(!titre)return;
 const v={titre,projet:+$('projet').value||undefined,objectif:+$('objectif').value||undefined,date:$('echeance').value,prio:+$('prio').value};
@@ -542,6 +552,19 @@ $('jour').onclick=tuiles;$('tfermer').onclick=()=>$('tuiles').classList.remove('
 let y0=null,x0=0;addEventListener('touchstart',e=>{y0=e.touches.length===1&&!$('vue').classList.contains('ouvert')?e.touches[0].clientY:null;if(y0!==null)x0=e.touches[0].clientX},{passive:true});
 addEventListener('touchend',e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;
 if(Math.abs(dy)<70||Math.abs(dy)<Math.abs(dx))return;if(dy<0)tuiles();else if($('tuiles').scrollTop<=0)$('tuiles').classList.remove('ouvert')},{passive:true});
+let minuteur,porte=null,debut;
+const liste=$('listep');
+liste.addEventListener('touchstart',e=>{const li=e.target.closest('li.projet');clearTimeout(minuteur);if(!li||e.touches.length!==1||e.target.closest('button'))return;debut={x:e.touches[0].clientX,y:e.touches[0].clientY};
+minuteur=setTimeout(()=>{porte={li,y:debut.y};li.classList.add('tremble')},450)},{passive:true});
+liste.addEventListener('touchmove',e=>{const t=e.touches[0];if(!porte){if(debut&&Math.hypot(t.clientX-debut.x,t.clientY-debut.y)>10)clearTimeout(minuteur);return}
+e.preventDefault();const li=porte.li,v=$('vue');if(t.clientY>innerHeight-90||t.clientY<110){const avant=v.scrollTop;v.scrollTop+=t.clientY<110?-9:9;porte.y-=v.scrollTop-avant}
+li.style.translate=`0 ${t.clientY-porte.y}px`;const milieu=n=>{const q=n.getBoundingClientRect();return q.top+q.height/2},a=li.previousElementSibling,b=li.nextElementSibling;
+if(a&&milieu(li)<milieu(a)){const h=a.offsetHeight+8;liste.insertBefore(a,b);porte.y-=h}else if(b&&milieu(li)>milieu(b)){porte.y+=b.offsetHeight+8;liste.insertBefore(b,li)}
+li.style.translate=`0 ${t.clientY-porte.y}px`},{passive:false});
+const lacher=e=>{clearTimeout(minuteur);if(!porte)return;if(e.cancelable)e.preventDefault();porte=null;
+const ordre=[...liste.children].map(n=>n.dataset.id);data.projets.sort((a,b)=>ordre.indexOf(String(a.id))-ordre.indexOf(String(b.id)));maj()};
+liste.addEventListener('touchend',lacher);liste.addEventListener('touchcancel',lacher);
+liste.addEventListener('contextmenu',e=>e.preventDefault());
 horloge();afficher();demarrage();teinte();taille();if(calme)dessin(0);if(!calme)requestAnimationFrame(dessin);setInterval(horloge,1000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
